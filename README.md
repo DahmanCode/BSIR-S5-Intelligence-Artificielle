@@ -1,5 +1,11 @@
 # BSIR S5 – Intelligence Artificielle
 
+**Module :** AI4CS – Intelligence Artificielle pour la Cybersécurité  
+**Établissement :** École Supérieure de Technologie de Guelmim  
+**Filière :** Bachelor Sécurité Informatique et Réseaux (BSIR) – S5  
+**Année universitaire :** 2026–2027  
+**Enseignant :** Pr. M. Myyara
+
 Bienvenue dans mon espace de travail dédié au module **AI4CS – Intelligence Artificielle pour la Cybersécurité**, dans le cadre du Bachelor BSIR S5 à l'École Supérieure de Technologie de Guelmim (Université Ibn Zohr), année universitaire 2026–2027.
 
 ## Objectifs du dépôt
@@ -51,7 +57,7 @@ BSIR-S5-Intelligence-Artificielle/
 
 ## Auteur
 
-EL AAMMARI Abderrahman
+EL AAMMARI Abderrahman  
 Étudiant en Bachelor BSIR – S5  
 École Supérieure de Technologie de Guelmim  
 Université Ibn Zohr

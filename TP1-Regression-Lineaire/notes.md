@@ -1,0 +1,263 @@
+# TP1 – Régression linéaire : de la formule à Scikit-learn
+
+## 1. Préparation de l'environnement
+
+### 1.1 Les bibliothèques Python
+
+Une bibliothèque (*Library*) est un ensemble de fonctions et d'outils déjà programmés que nous pouvons réutiliser dans nos projets.
+
+Dans ce TP, nous utilisons principalement les bibliothèques suivantes :
+
+### NumPy – Calcul numérique
+
+NumPy (*Numerical Python*) est une bibliothèque destinée aux calculs numériques et mathématiques.
+
+Principales fonctionnalités :
+- Créer des tableaux numériques (`array`).
+- Calculer des moyennes (`mean`).
+- Effectuer des opérations mathématiques.
+- Manipuler des données numériques.
+
+Importation :
+
+```python
+import numpy as np
+```
+
+### Pandas – Manipulation des données
+
+Pandas permet d'organiser, de manipuler et d'analyser des données sous forme de tableaux.
+
+Principales fonctionnalités :
+- Créer des tableaux (`DataFrame`).
+- Lire des fichiers CSV et Excel.
+- Analyser et filtrer des données.
+
+Importation :
+
+```python
+import pandas as pd
+```
+
+### Matplotlib – Visualisation graphique
+
+Matplotlib permet de représenter les données sous forme de graphiques.
+
+Principales fonctionnalités :
+- Nuages de points (`scatter`).
+- Courbes (`plot`).
+- Titres et noms des axes.
+- Visualisation des résultats.
+
+Importation :
+
+```python
+import matplotlib.pyplot as plt
+```
+
+### Scikit-learn – Machine Learning
+
+Scikit-learn est une bibliothèque spécialisée dans l'apprentissage automatique (*Machine Learning*).
+
+Dans ce TP, elle permet notamment de :
+- Construire un modèle de régression linéaire (`LinearRegression`).
+- Appliquer la régularisation Lasso (`Lasso`).
+- Séparer les données d'entraînement et de test (`train_test_split`).
+- Standardiser les variables (`StandardScaler`).
+- Évaluer les performances du modèle (`mean_absolute_error`, `mean_squared_error`, `r2_score`).
+
+Importation :
+
+```python
+from sklearn.linear_model import LinearRegression, Lasso
+```
+
+### 1.2 Résumé
+
+| Bibliothèque | Utilisation principale |
+|---|---|
+| NumPy | Calcul numérique |
+| Pandas | Manipulation des données |
+| Matplotlib | Visualisation graphique |
+| Scikit-learn | Apprentissage automatique |
+
+Ces bibliothèques constituent les outils de base utilisés dans notre TP de régression linéaire.
+
+## 1. Régression linéaire simple
+
+### 1.1 Définition
+
+La régression linéaire simple (*Simple Linear Regression*) est une méthode statistique et d'apprentissage automatique (*Machine Learning*) qui permet de modéliser la relation entre deux variables :
+
+- **Variable indépendante (Independent Variable – X)** : la variable utilisée pour effectuer la prédiction.
+- **Variable dépendante (Dependent Variable – Y)** : la variable que nous cherchons à prédire.
+
+Exemple de notre TP :
+
+- X : nombre d'heures d'étude.
+- Y : note obtenue par l'étudiant.
+
+L'objectif est de trouver une droite qui représente au mieux la relation entre ces deux variables.
+
+### 1.2 Équation de la droite
+
+L'équation de la régression linéaire est :
+
+$$
+\hat{y}=\beta_0+\beta_1x
+$$
+
+- $\hat{y}$ : valeur prédite (*Predicted Value*).
+- $\beta_0$ : ordonnée à l'origine (*Intercept*).
+- $\beta_1$ : pente (*Slope*).
+- $x$ : valeur de la variable indépendante.
+
+### 1.3 Comprendre la pente β₁
+
+La pente représente la variation estimée de Y lorsque X augmente d'une unité.
+
+Dans notre exemple :
+
+$$
+\beta_1 \approx 10.238
+$$
+
+Cela signifie qu'une heure d'étude supplémentaire correspond à une augmentation estimée d'environ 10,238 points de la note selon notre modèle.
+
+- Pente positive : relation croissante.
+- Pente négative : relation décroissante.
+- Pente nulle : la droite est horizontale.
+
+### 1.4 Méthode des moindres carrés ordinaires (OLS)
+
+La méthode des moindres carrés (*Ordinary Least Squares – OLS*) permet de déterminer la droite qui minimise la somme des carrés des erreurs de prédiction.
+
+La formule de la pente est :
+
+$$
+\beta_1 =
+\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}
+{\sum (x_i-\bar{x})^2}
+$$
+
+Dans notre TP :
+
+- Moyenne des heures : $\bar{x}=4.5$.
+- Moyenne des notes : $\bar{y}=47.5$.
+- Numérateur : $430$.
+- Dénominateur : $42$.
+
+Donc :
+
+$$
+\beta_1=\frac{430}{42}\approx10.238
+$$
+
+### 1.5 Les opérations NumPy utilisées
+
+**`np.array()`**
+
+Crée un tableau NumPy (*NumPy array*), adapté aux calculs numériques.
+
+Exemple :
+
+```python
+x = np.array([1, 2, 3, 4])
+```
+
+**`.mean()`**
+
+Calcule la moyenne des valeurs d'un tableau.
+
+```python
+x_mean = x.mean()
+```
+
+**`np.sum()`**
+
+Calcule la somme des éléments d'un tableau.
+
+```python
+total = np.sum(x)
+```
+
+**`** 2`**
+
+Élève chaque élément au carré.
+
+```python
+carres = x ** 2
+```
+
+**La multiplication `*`**
+
+Avec des tableaux NumPy de même taille, multiplie les éléments correspondants.
+
+```python
+produits = x_ecarts * y_ecarts
+```
+
+**La division `/`**
+
+Permet de diviser deux valeurs.
+
+```python
+beta1 = numerateur / denominateur
+```
+
+### À retenir
+
+NumPy permet d'effectuer des opérations sur des tableaux entiers sans devoir écrire une boucle pour traiter chaque élément individuellement. Cette propriété est appelée **vectorisation (Vectorization)**.
+
+
+### 1.6 Comprendre l'ordonnée à l'origine β₀
+
+L'ordonnée à l'origine (*Intercept*) représente la valeur prédite de Y lorsque X = 0.
+
+Sa formule est :
+
+$$
+\beta_0=\bar{y}-\beta_1\bar{x}
+$$
+
+Dans notre exemple :
+
+$$
+\beta_0=47.5-(10.238095\times4.5)
+$$
+
+$$
+\beta_0\approx1.429
+$$
+
+### 1.7 Équation finale du modèle
+
+La régression linéaire simple utilise l'équation :
+
+$$
+\hat{y}=\beta_0+\beta_1x
+$$
+
+En remplaçant les coefficients calculés :
+
+$$
+\hat{y}=1.429+10.238x
+$$
+
+Cette équation permet de prédire une note à partir du nombre d'heures d'étude.
+
+**Exemple :**
+
+Pour un étudiant ayant étudié 5 heures :
+
+$$
+\hat{y}=1.429+(10.238\times5)
+$$
+
+$$
+\hat{y}\approx52.619
+$$
+
+Le modèle prédit donc une note d'environ 52.62 points.
+
+**Remarque :** β₀ est une valeur mathématique du modèle. Son interprétation pratique peut être limitée si zéro heure d'étude ne correspond pas à une situation représentée dans les données.
