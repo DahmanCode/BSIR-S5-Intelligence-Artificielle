@@ -290,7 +290,7 @@ Pour évaluer les prédictions, nous utilisons quatre métriques :
 
 | **Métrique** | **Formule** | **Objectif** |
 |---|---|---|
-| MAE | $\frac{1}{n}\sum_{i=1}^{n}(|y_i-\hat{y}_i|)$ | Mesurer l'erreur absolue moyenne |
+| MAE | $\frac{1}{n}\sum_{i=1}^{n}\lvert y_i-\hat{y}_i\rvert$ | Mesurer l'erreur absolue moyenne |
 | MSE | $\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2$ | Pénaliser davantage les grandes erreurs |
 | RMSE | $\sqrt{MSE}$ | Revenir à l'unité initiale |
 | R² | $1-\frac{SS_{res}}{SS_{tot}}$ | Mesurer la proportion de variation expliquée |
