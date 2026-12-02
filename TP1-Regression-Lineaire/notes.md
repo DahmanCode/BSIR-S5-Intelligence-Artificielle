@@ -288,12 +288,20 @@ $$
 
 Pour évaluer les prédictions, nous utilisons quatre métriques :
 
-| Métrique | Formule | Objectif |
+| **Métrique** | **Formule** | **Objectif** |
 |---|---|---|
-| MAE | Moyenne de $|y-\hat y|$ | Mesurer l'erreur absolue moyenne |
-| MSE | Moyenne de $(y-\hat y)^2$ | Pénaliser les grandes erreurs |
+| MAE | $\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|$ | Mesurer l'erreur absolue moyenne |
+| MSE | $\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2$ | Pénaliser davantage les grandes erreurs |
 | RMSE | $\sqrt{MSE}$ | Revenir à l'unité initiale |
-| R² | $1-\frac{SS_{res}}{SS_{tot}}$ | Mesurer la variation expliquée |
+| R² | $1-\frac{SS_{res}}{SS_{tot}}$ | Mesurer la proportion de variation expliquée |
+
+**Avec :**
+
+- $y_i$ : valeur réelle.
+- $\hat{y}_i$ : valeur prédite.
+- $\bar{y}$ : moyenne des valeurs réelles.
+- $SS_{res}=\sum_{i=1}^{n}(y_i-\hat{y}_i)^2$ : somme des carrés des résidus.
+- $SS_{tot}=\sum_{i=1}^{n}(y_i-\bar{y})^2$ : somme totale des carrés.
 
 **Résultats de notre exercice :**
 
