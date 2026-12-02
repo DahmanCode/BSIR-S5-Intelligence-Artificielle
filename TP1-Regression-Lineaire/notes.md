@@ -261,3 +261,61 @@ $$
 Le modèle prédit donc une note d'environ 52.62 points.
 
 **Remarque :** β₀ est une valeur mathématique du modèle. Son interprétation pratique peut être limitée si zéro heure d'étude ne correspond pas à une situation représentée dans les données.
+
+## Fonction de prédiction en Python
+
+Une fonction (`function`) permet de regrouper des instructions pour les réutiliser.
+
+Syntaxe :
+
+`def nom_fonction(paramètres):`
+
+- `def` : définit une fonction.
+- Les paramètres : données reçues par la fonction.
+- `return` : retourne le résultat.
+
+Dans notre TP :
+
+`predire(x, beta0, beta1)`
+
+Cette fonction applique la formule :
+
+$$
+\hat{y} = \beta_0 + \beta_1 x
+$$
+
+## Évaluation d'un modèle de régression linéaire
+
+Pour évaluer les prédictions, nous utilisons quatre métriques :
+
+| Métrique | Formule | Objectif |
+|---|---|---|
+| MAE | Moyenne de $|y-\hat y|$ | Mesurer l'erreur absolue moyenne |
+| MSE | Moyenne de $(y-\hat y)^2$ | Pénaliser les grandes erreurs |
+| RMSE | $\sqrt{MSE}$ | Revenir à l'unité initiale |
+| R² | $1-\frac{SS_{res}}{SS_{tot}}$ | Mesurer la variation expliquée |
+
+**Résultats de notre exercice :**
+
+- MAE = 2.381
+- MSE = 5.952
+- RMSE = 2.440
+- R² = 0.9893
+
+**À retenir :** MAE, MSE et RMSE mesurent les erreurs. R² mesure la capacité explicative du modèle.
+
+## Question 2 – Somme des résidus
+
+- Somme des résidus : approximativement 0.
+- Cause de la petite différence : précision des nombres à virgule flottante.
+- Problème : les résidus positifs et négatifs peuvent s'annuler.
+- Conclusion : cette somme ne mesure pas correctement l'importance des erreurs.
+
+**Exemple :**
+
+Résidus : +8 et -8.
+
+- Somme = 0
+- MAE = 8
+
+La MAE donne donc une mesure plus pertinente de l'erreur absolue moyenne.
