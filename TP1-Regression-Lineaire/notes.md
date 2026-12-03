@@ -312,18 +312,48 @@ Pour évaluer les prédictions, nous utilisons quatre métriques :
 
 **À retenir :** MAE, MSE et RMSE mesurent les erreurs. R² mesure la capacité explicative du modèle.
 
-## Question 2 – Somme des résidus
+### Question 1 – Interprétation des coefficients
 
-- Somme des résidus : approximativement 0.
-- Cause de la petite différence : précision des nombres à virgule flottante.
-- Problème : les résidus positifs et négatifs peuvent s'annuler.
-- Conclusion : cette somme ne mesure pas correctement l'importance des erreurs.
+Le modèle de régression linéaire est :
 
-**Exemple :**
+$
+\hat{y} = \beta_0 + \beta_1 x
+$
 
-Résidus : +8 et -8.
+- **$\beta_1$ = 10.24 :** Chaque heure d'étude supplémentaire augmente la note prédite d'environ 10.24 points.
+- **$\beta_0$ = 1.43 :** Si l'étudiant n'étudie aucune heure (x = 0), le modèle prédit une note d'environ 1.43 point.
 
-- Somme = 0
-- MAE = 8
+**Sens pratique :** $\beta_0$ n'a pas forcément un sens pratique, car cette valeur est une prédiction mathématique et ne représente pas nécessairement la note réelle d'un étudiant qui n'étudie pas.
 
-La MAE donne donc une mesure plus pertinente de l'erreur absolue moyenne.
+### Question 2 – Somme des résidus
+
+La somme des résidus est égale à 0.
+
+On ne peut pas utiliser cette somme seule comme mesure d'erreur, car les résidus positifs et négatifs peuvent s'annuler.
+
+Par exemple : (+3) + (-3) = 0, alors que les deux prédictions comportent une erreur.
+
+C'est pourquoi on utilise d'autres métriques :
+- **$MAE$ :** moyenne des erreurs absolues.
+- **$MSE$ :** moyenne des erreurs au carré.
+- **$RMSE$ :** racine carrée de l'erreur quadratique moyenne.
+
+## A.3 — Vérification avec Scikit-learn
+
+### Objectif
+Vérifier les coefficients de la régression linéaire calculés manuellement avec NumPy en utilisant Scikit-learn.
+
+### Concepts appris
+- `reshape(-1, 1)` : transforme les données en tableau 2D, format attendu par Scikit-learn.
+- `LinearRegression()` : crée un modèle de régression linéaire.
+- `fit(X, y)` : entraîne le modèle à partir des données.
+- `intercept_` : représente le coefficient β₀ (ordonnée à l'origine).
+- `coef_` : représente le coefficient β₁ (pente).
+
+### Résultat attendu
+- β₀ ≈ 1.4286
+- β₁ ≈ 10.2381
+- Les différences avec les coefficients calculés par NumPy sont proches de zéro.
+
+### Conclusion
+Scikit-learn confirme les résultats obtenus avec les formules mathématiques de NumPy. Les deux méthodes permettent de construire le même modèle de régression linéaire sur ces données.
