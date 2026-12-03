@@ -357,3 +357,87 @@ Vérifier les coefficients de la régression linéaire calculés manuellement av
 
 ### Conclusion
 Scikit-learn confirme les résultats obtenus avec les formules mathématiques de NumPy. Les deux méthodes permettent de construire le même modèle de régression linéaire sur ces données.
+
+## Partie B – Descente de gradient
+
+### Objective
+Understand how to find the coefficients of a linear regression model
+progressively by minimizing the cost function.
+
+### New concepts
+- Gradient Descent: optimization algorithm.
+- Cost Function: measures prediction error.
+- Iteration: one optimization step.
+- Minimization: reducing the model's error.
+
+### Cost Function
+$$
+J(\beta_0,\beta_1)=
+\frac{1}{n}\sum_{i=1}^{n}(\hat{y}_i-y_i)^2
+$$
+
+
+### Calcul des gradients
+
+The gradients measure how the cost function changes when β₀ or β₁ changes.
+
+- Gradient 
+$
+\frac{\partial J}{\partial \beta_0}
+=
+\frac{2}{n}\sum_{i=1}^{n}(\hat{y}_i-y_i)
+$
+- Gradient 
+$
+\frac{\partial J}{\partial \beta_1}
+=
+\frac{2}{n}\sum_{i=1}^{n}(\hat{y}_i-y_i)
+$
+
+### Update rules
+
+$$
+\beta_0 := \beta_0-\alpha\frac{\partial J}{\partial\beta_0}
+$$
+
+$$
+\beta_1 := \beta_1-\alpha\frac{\partial J}{\partial\beta_1}
+$$
+
+### Important vocabulary
+- Partial Derivative: dérivée partielle.
+- Gradient: direction of change of the cost.
+- Learning Rate (α): taux d'apprentissage.
+- Iteration: one repetition of the algorithm.
+
+### Gradient Descent — Implémentation Python
+
+L'algorithme ajuste progressivement β₀ et β₁ pour minimiser la fonction de coût.
+
+Les étapes :
+1. Initialiser les coefficients.
+2. Calculer les prédictions.
+3. Calculer les erreurs.
+4. Calculer les gradients.
+5. Mettre à jour les coefficients.
+6. Enregistrer le coût.
+
+**Paramètres importants :**
+- alpha : taux d'apprentissage.
+- iterations : nombre d'itérations.
+- cost_history : historique du coût.
+
+### Comprendre l'implémentation de Gradient Descent
+
+1. Initialisation : β₀ = 0 et β₁ = 0.
+2. Prédiction : ŷ = β₀ + β₁x.
+3. Erreurs : errors = ŷ - y.
+4. Gradients : calcul des dérivées partielles.
+5. Mise à jour : β = β - α × gradient.
+6. Coût : calcul de la moyenne des erreurs au carré.
+7. Résultats : coefficients optimisés et historique du coût.
+
+**À retenir :**
+- `alpha` contrôle la vitesse d'apprentissage.
+- `iterations` détermine le nombre de répétitions.
+- `cost_history` permet de suivre la convergence.
